@@ -31,6 +31,8 @@
             background-color: #ffffff;
         }
     </style>
+
+    @yield('head')
 </head>
 
 <body>

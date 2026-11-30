@@ -5,6 +5,7 @@ namespace App\Http\Controllers\catalogo;
 use App\Http\Controllers\Controller;
 use App\Models\BusinessLocation;
 use App\Models\Product;
+use App\Models\ProductImage;
 use Illuminate\Http\Request;
 
 class CatalogoController extends Controller
@@ -28,27 +29,18 @@ class CatalogoController extends Controller
             abort(404);
         }
 
-        // sin sesión no hay filtro automático por sede: se filtra de forma explícita
-        $productos = Product::withoutGlobalScopes()
+        // foto para la vista previa del enlace (al compartirlo)
+        $portada = ProductImage::whereIn('product_id', Product::withoutGlobalScopes()
             ->where('business_location_id', $sede->id)
             ->where('estado', 'ACTIVO')
             ->where('mostrar_en_catalogo', true)
-            ->with([
-                'images',
-                'variants' => fn($q) => $q->where('estado', 'ACTIVO')
-                    ->where('stock', '>', 0)
-                    ->with('size'),
-            ])
-            ->get()
-            ->filter(fn($p) => $p->variants->isNotEmpty())
-            ->values();
+            ->select('id'))
+            ->orderBy('orden')
+            ->first();
 
-            dd($productos);
-
-        return view('catalogo.show', [
+        return view('catalogo.index', [
             'sede' => $sede,
-            'productos' => $productos,
-            'whatsapp' => $sede->numeroWhatsapp(),
+            'portada' => $portada,
         ]);
     }
 }

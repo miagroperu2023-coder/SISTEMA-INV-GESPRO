@@ -29,7 +29,7 @@
                 @if (auth()->user()->esDuenoOAdmin())
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ request()->routeIs(['products.index', 'importar.index', 'categories.index', 'sizesets.index']) ? 'active' : '' }}"
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs(['products.index', 'importar.index', 'categories.index', 'sizesets.index','fotos.index']) ? 'active' : '' }}"
                             href="#" id="dropdownCatalogo" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Catálogo
