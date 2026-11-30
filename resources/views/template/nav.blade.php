@@ -36,7 +36,9 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="dropdownCatalogo">
                             <li><a class="dropdown-item {{ request()->routeIs('products.index') ? 'active' : '' }}"
-                                    href="{{ route('products.index') }}">Productos</a></li>
+                                    href="{{ route('products.index') }}">Productos</a></li> 
+                            <li><a class="dropdown-item {{ request()->routeIs('fotos.index') ? 'active' : '' }}"
+                                    href="{{ route('fotos.index') }}">Fotos</a></li>
                             <li><a class="dropdown-item {{ request()->routeIs('importar.index') ? 'active' : '' }}"
                                     href="{{ route('importar.index') }}">Importar</a></li>
                             <li><a class="dropdown-item {{ request()->routeIs('categories.index') ? 'active' : '' }}"

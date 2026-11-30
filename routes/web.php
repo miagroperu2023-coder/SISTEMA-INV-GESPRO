@@ -4,11 +4,13 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\cambio\CambioController;
 use App\Http\Controllers\cashier\CashierShiftController;
+use App\Http\Controllers\catalogo\CatalogoController;
 use App\Http\Controllers\category\CategoryController;
 use App\Http\Controllers\client\ClientController;
 use App\Http\Controllers\comprobante\ComprobanteController;
 use App\Http\Controllers\configuracion\ConfiguracionController;
 use App\Http\Controllers\equipo\EquipoController;
+use App\Http\Controllers\foto\FotoController;
 use App\Http\Controllers\import\ImportExcelController;
 use App\Http\Controllers\investment\InvestmentController;
 use App\Http\Controllers\perfil\PerfilController;
@@ -58,5 +60,9 @@ Route::middleware(['auth', 'suscripcion_activa'])->group(function () {
         Route::get('/series', [SerieController::class, 'index'])->name('series.index');
         Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil.index');
         Route::get('/cambio-o-devoluacion', [CambioController::class, 'index'])->name('cambio.index');
+        Route::get('/foto', [FotoController::class, 'index'])->name('fotos.index');
     });
 });
+
+
+Route::get('/catalogo/{slug}', [CatalogoController::class, 'show'])->name('catalogo.show');

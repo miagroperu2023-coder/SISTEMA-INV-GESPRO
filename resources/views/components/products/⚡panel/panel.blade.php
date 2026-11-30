@@ -42,6 +42,12 @@
                     <textarea wire:model="descripcion" class="form-control form-control-sm" rows="2"></textarea>
                 </div>
 
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" role="switch" id="mostrar_en_catalogo"
+                        wire:model="mostrar_en_catalogo">
+                    <label class="form-check-label small" for="mostrar_en_catalogo">Mostrar en el catálogo web</label>
+                </div>
+
                 <p class="small text-muted mb-1">Llena solo las tallas/colores que vas a manejar</p>
 
                 @foreach ($todasLasTallas as $tipo => $tallas)
@@ -94,9 +100,18 @@
     @foreach ($productos as $producto)
         <div class="card mb-3">
             <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                     <strong>{{ $producto->nombre }}</strong>
-                    <span class="badge bg-light text-dark border">{{ $producto->category->nombre }}</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                id="catalogo-{{ $producto->id }}" wire:key="catalogo-switch-{{ $producto->id }}"
+                                {{ $producto->mostrar_en_catalogo ? 'checked' : '' }}
+                                wire:click="toggleCatalogo({{ $producto->id }})">
+                            <label class="form-check-label small" for="catalogo-{{ $producto->id }}">Catálogo</label>
+                        </div>
+                        <span class="badge bg-light text-dark border">{{ $producto->category->nombre }}</span>
+                    </div>
                 </div>
 
                 @if ($producto->variants->isEmpty())

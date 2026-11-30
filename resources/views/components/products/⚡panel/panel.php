@@ -13,6 +13,7 @@ new class extends Component
     public $nombre;
     public $descripcion;
     public $categoria_id;
+    public $mostrar_en_catalogo = false;
     public $variantes = [];
 
     public $nuevaVarianteProductoId = null;
@@ -29,7 +30,7 @@ new class extends Component
 
     public function abrirForm()
     {
-        $this->reset(['nombre', 'descripcion', 'categoria_id', 'variantes']);
+        $this->reset(['nombre', 'descripcion', 'categoria_id', 'variantes', 'mostrar_en_catalogo']);
         $this->mostrarForm = true;
     }
 
@@ -44,6 +45,7 @@ new class extends Component
             'nombre' => $this->nombre,
             'descripcion' => $this->descripcion,
             'category_id' => $this->categoria_id,
+            'mostrar_en_catalogo' => (bool) $this->mostrar_en_catalogo,
         ]);
 
         foreach ($this->variantes as $sizeId => $data) {
@@ -61,6 +63,16 @@ new class extends Component
 
         $this->mostrarForm = false;
         session()->flash('ok', 'Producto registrado con éxito.');
+    }
+
+    // muestra u oculta el producto en el catálogo web
+    public function toggleCatalogo($productId)
+    {
+        $producto = Product::find($productId);
+
+        if ($producto) {
+            $producto->update(['mostrar_en_catalogo' => !$producto->mostrar_en_catalogo]);
+        }
     }
 
     public function actualizarCampo($variantId, $campo, $valor)

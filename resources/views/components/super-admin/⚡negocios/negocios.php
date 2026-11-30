@@ -26,6 +26,13 @@ new class extends Component
         ]);
     }
 
+    // enciende o apaga la función "catálogo web" para ese negocio
+    public function toggleCatalogo($businessId)
+    {
+        $business = Business::find($businessId);
+        $business->update(['catalogo_habilitado' => !$business->catalogo_habilitado]);
+    }
+
     public function render()
     {
         return $this->view([

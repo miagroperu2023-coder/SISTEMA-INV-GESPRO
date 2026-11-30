@@ -15,6 +15,7 @@ class Product extends Model
         'descripcion',
         'imagen',
         'estado',
+        'mostrar_en_catalogo',
     ];
 
     protected static function booted()
@@ -40,5 +41,10 @@ class Product extends Model
     public function variants(): HasMany
     {
         return $this->hasMany(ProductVariant::class);
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class)->orderBy('orden');
     }
 }

@@ -19,11 +19,14 @@ class Business extends Model
         'nubefact_token',
         'nubefact_ruta',
         'facturacion_electronica_activa',
+        'whatsapp',
+        'catalogo_habilitado',
     ];
 
     protected $casts = [
         'suscripcion_vence_el' => 'date',
         'nubefact_token' => 'encrypted',
+        'catalogo_habilitado' => 'boolean',
     ];
 
     public function locations(): HasMany
@@ -66,6 +69,7 @@ class Business extends Model
     {
         $sede = $this->locations()->create([
             'nombre' => $nombre,
+            'slug' => BusinessLocation::generarSlug($nombre),
             'direccion' => $direccion,
             'telefono' => $telefono,
         ]);

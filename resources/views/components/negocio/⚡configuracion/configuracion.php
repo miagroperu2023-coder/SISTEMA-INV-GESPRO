@@ -10,6 +10,7 @@ new class extends Component
     public $numero_documento;
     public $razon_social;
     public $regimen_tributario;
+    public $whatsapp = '';
 
     public $nubefact_ruta = '';
     public $nubefact_token = '';
@@ -35,6 +36,7 @@ new class extends Component
         $this->numero_documento = $business->numero_documento;
         $this->razon_social = $business->razon_social;
         $this->regimen_tributario = $business->regimen_tributario;
+        $this->whatsapp = $business->whatsapp ?? '';
 
         $this->nubefact_ruta = $business->nubefact_ruta ?? '';
         $this->nubefact_token = $business->nubefact_token ?? '';
@@ -56,6 +58,9 @@ new class extends Component
         $business = $this->negocioActivo();
         $rucAnterior = $business->numero_documento;
 
+        // el WhatsApp queda solo con números
+        $this->whatsapp = preg_replace('/\D/', '', (string) $this->whatsapp);
+
         $this->validate([
             'nombre_comercial' => 'required|string|max:255',
             'tipo_documento' => 'required|in:ruc,sin_ruc',
@@ -68,13 +73,16 @@ new class extends Component
             ],
             'razon_social' => 'required_if:tipo_documento,ruc|nullable|string|max:255',
             'regimen_tributario' => 'required_if:tipo_documento,ruc|nullable|in:nrus,general',
+            'whatsapp' => 'nullable|digits_between:9,15',
         ], [
             'numero_documento.unique' => 'Este RUC ya está registrado por otro negocio en el sistema.',
+            'whatsapp.digits_between' => 'El WhatsApp debe tener entre 9 y 15 dígitos (solo números).',
         ]);
 
         $datos = [
             'nombre_comercial' => $this->nombre_comercial,
             'tipo_documento' => $this->tipo_documento,
+            'whatsapp' => $this->whatsapp ?: null,
         ];
 
         if ($this->tipo_documento === 'ruc') {

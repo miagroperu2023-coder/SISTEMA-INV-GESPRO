@@ -4,12 +4,25 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class BusinessLocation extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['business_id', 'nombre', 'direccion', 'telefono'];
+    protected $fillable = [
+        'business_id',
+        'nombre',
+        'direccion',
+        'telefono',
+        'slug',
+        'whatsapp',
+        'catalogo_activo',
+    ];
+
+    protected $casts = [
+        'catalogo_activo' => 'boolean',
+    ];
 
     public function business()
     {
@@ -52,5 +65,33 @@ class BusinessLocation extends Model
     public function vendedores()
     {
         return $this->belongsToMany(User::class, 'business_location_user')->withTimestamps();
+    }
+
+    // enlace único: "Tienda Norte" -> tienda-norte (o tienda-norte-2 si ya existe)
+    public static function generarSlug(string $nombre): string
+    {
+        $base = Str::slug($nombre) ?: 'tienda';
+        $slug = $base;
+        $i = 2;
+
+        while (static::where('slug', $slug)->exists()) {
+            $slug = $base . '-' . $i++;
+        }
+
+        return $slug;
+    }
+
+    // número de la sede o, si no tiene, el del negocio; listo para wa.me
+    public function numeroWhatsapp(): ?string
+    {
+        $numero = $this->whatsapp ?: $this->business?->whatsapp;
+
+        if (!$numero) {
+            return null;
+        }
+
+        $numero = preg_replace('/\D/', '', $numero);
+
+        return strlen($numero) === 9 ? '51' . $numero : $numero;
     }
 }

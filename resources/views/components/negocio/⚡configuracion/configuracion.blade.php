@@ -32,6 +32,17 @@
             </div>
 
             <div class="mb-3">
+                <label class="form-label">WhatsApp del negocio</label>
+                <input type="text" inputmode="tel" wire:model="whatsapp" class="form-control"
+                    placeholder="Ej: 999888777">
+                <div class="form-text">Es el número que recibirá las consultas del catálogo web de todas tus tiendas.
+                </div>
+                @error('whatsapp')
+                    <div class="text-danger small">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
                 <label class="form-label">¿Tienes RUC?</label>
                 <select wire:model.live="tipo_documento" class="form-select">
                     <option value="sin_ruc">No, vendo con mi nombre</option>
