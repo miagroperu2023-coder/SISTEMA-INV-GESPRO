@@ -29,14 +29,14 @@
                 @if (auth()->user()->esDuenoOAdmin())
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ request()->routeIs(['products.index', 'importar.index', 'categories.index', 'sizesets.index','fotos.index']) ? 'active' : '' }}"
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs(['products.index', 'importar.index', 'categories.index', 'sizesets.index', 'fotos.index']) ? 'active' : '' }}"
                             href="#" id="dropdownCatalogo" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Catálogo
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="dropdownCatalogo">
                             <li><a class="dropdown-item {{ request()->routeIs('products.index') ? 'active' : '' }}"
-                                    href="{{ route('products.index') }}">Productos</a></li> 
+                                    href="{{ route('products.index') }}">Productos</a></li>
                             <li><a class="dropdown-item {{ request()->routeIs('fotos.index') ? 'active' : '' }}"
                                     href="{{ route('fotos.index') }}">Fotos</a></li>
                             <li><a class="dropdown-item {{ request()->routeIs('importar.index') ? 'active' : '' }}"
@@ -51,7 +51,7 @@
                     @php $negocioActivo = auth()->user()->negocioActivo(); @endphp
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ request()->routeIs(['configuracion.index', 'series.index', 'comprobantes.index', 'sedes.index', 'equipo.index']) ? 'active' : '' }}"
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs(['configuracion.index', 'series.index', 'comprobantes.index', 'sedes.index', 'equipo.index','anterior.index']) ? 'active' : '' }}"
                             href="#" id="dropdownNegocio" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Negocio
@@ -71,6 +71,8 @@
                                     href="{{ route('sedes.index') }}">Sedes</a></li>
                             <li><a class="dropdown-item {{ request()->routeIs('equipo.index') ? 'active' : '' }}"
                                     href="{{ route('equipo.index') }}">Equipo</a></li>
+                            <li><a class="dropdown-item {{ request()->routeIs('anterior.index') ? 'active' : '' }}"
+                                    href="{{ route('anterior.index') }}">Ventas anteriores</a></li>
                         </ul>
                     </li>
 

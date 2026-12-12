@@ -16,6 +16,7 @@ use App\Http\Controllers\investment\InvestmentController;
 use App\Http\Controllers\perfil\PerfilController;
 use App\Http\Controllers\product\ProductController;
 use App\Http\Controllers\report\ReportController;
+use App\Http\Controllers\sales\AnteriorController;
 use App\Http\Controllers\sales\SalesController;
 use App\Http\Controllers\sede\SedeController;
 use App\Http\Controllers\serie\SerieController;
@@ -61,6 +62,7 @@ Route::middleware(['auth', 'suscripcion_activa'])->group(function () {
         Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil.index');
         Route::get('/cambio-o-devoluacion', [CambioController::class, 'index'])->name('cambio.index');
         Route::get('/foto', [FotoController::class, 'index'])->name('fotos.index');
+        Route::get('/ventas-anteriores', [AnteriorController::class, 'index'])->name('anterior.index');
     });
 });
 
